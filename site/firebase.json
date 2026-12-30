@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "rocker",
+    "site": "getrocker",
     "public": "public",
     "predeploy": "node build.mjs",
     "ignore": ["**/.*"],

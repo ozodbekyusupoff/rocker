@@ -1,9 +1,9 @@
 # Rocker
 
-**Containers that sleep when nobody needs them.** Rocker runs Docker images on Linux without a daemon. An app nobody uses freezes, gives its memory back, and wakes for the next visitor. One 6 MB program written in Rust, with a web panel. [rocker.web.app](https://rocker.web.app)
+**Containers that sleep when nobody needs them.** Rocker runs Docker images on Linux without a daemon. An app nobody uses freezes, gives its memory back, and wakes for the next visitor. One 6 MB program written in Rust, with a web panel. [getrocker.web.app](https://getrocker.web.app)
 
 ```sh
-curl -fsSL https://rocker.web.app/install.sh | sudo sh
+curl -fsSL https://getrocker.web.app/install.sh | sudo sh
 sudo rocker run -d -p 8080:80 --sleep 10m nginx
 sudo rocker ui
 ```

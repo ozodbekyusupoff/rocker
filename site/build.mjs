@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import langs from './text.mjs'
 import { scene } from './scene.mjs'
 const n = JSON.parse(readFileSync(new URL('numbers.json', import.meta.url)))
-const site = 'https://rocker.web.app', repo = 'https://github.com/ozodbekyusupoff/rocker'
+const site = 'https://getrocker.web.app', repo = 'https://github.com/ozodbekyusupoff/rocker'
 const out = (p, s) => { const f = new URL('public/' + p, import.meta.url); mkdirSync(new URL('.', f), { recursive: true }); writeFileSync(f, s) }
 const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => n[k] ?? m)
 const logo = '<svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#103033"/><path d="M6 15 16 7l10 8v11H6z" fill="#e9603d"/><rect x="12" y="16" width="8" height="7" rx="1" fill="#ffc857"/></svg>'

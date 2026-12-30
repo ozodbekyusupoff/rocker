@@ -19,12 +19,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            target
+            .cargo-home
+          key: ${{ matrix.arch }}-${{ hashFiles('Cargo.lock') }}
       # Alpine, so the result is one static file that runs on every distribution.
       - name: Unit tests and build
         run: |
-          docker run --rm -v "$PWD:/src" -w /src -e LIBSECCOMP_LINK_TYPE=static -e LIBSECCOMP_LIB_PATH=/usr/lib \
+          docker run --rm -v "$PWD:/src" -w /src -e CARGO_HOME=/src/.cargo-home -e LIBSECCOMP_LINK_TYPE=static -e LIBSECCOMP_LIB_PATH=/usr/lib \
             -e RUSTFLAGS="-C target-feature=+crt-static" alpine:3.25 \
             sh -c 'apk add -q cargo libseccomp-dev libseccomp-static && t=${{ matrix.arch }}-alpine-linux-musl && cargo test --release --locked --target $t && cargo build --release --locked --target $t'
+          sudo chown -R "$USER" target .cargo-home
           cp target/${{ matrix.arch }}-alpine-linux-musl/release/rocker "rocker-linux-${{ matrix.arch }}"
           ls -l rocker-linux-*
       - name: Real apps on a real machine
