@@ -1,0 +1,2 @@
+assets/seccomp.json is Docker's default seccomp profile from github.com/moby/profiles, Copyright The Moby Authors, Apache License 2.0.
+Rocker is not affiliated with Docker, Inc. Docker is a trademark of Docker, Inc.

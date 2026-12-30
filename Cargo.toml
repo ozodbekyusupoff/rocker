@@ -1,0 +1,28 @@
+[package]
+name = "rocker"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Containers without a daemon. Idle apps sleep and give their memory back."
+repository = "https://github.com/ozodbekyusupoff/rocker"
+
+[dependencies]
+anyhow = "1"
+flate2 = "1"
+libc = "0.2"
+libcontainer = { version = "0.9", default-features = false, features = ["v2", "libseccomp"] }
+oci-client = { version = "0.20", default-features = false, features = ["rustls-tls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+ruzstd = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tar = "0.4"
+tiny_http = "0.12"
+tokio = { version = "1", features = ["rt", "net", "signal", "time", "macros", "io-util", "fs"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

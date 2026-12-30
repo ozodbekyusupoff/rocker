@@ -1,0 +1,14 @@
+target
+.DS_Store
+.firebase
+site/public/index.html
+site/public/ru
+site/public/uz
+site/public/demo/index.html
+site/public/demo/panel.js
+site/public/install.sh
+site/public/sitemap.xml
+site/public/robots.txt
+site/public/theme.js
+site/public/icon.svg
+site/.firebase

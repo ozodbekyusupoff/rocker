@@ -1,0 +1,49 @@
+name: Linux
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["site/**", "**.md"]
+  pull_request:
+    paths-ignore: ["site/**", "**.md"]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-24.04, arch: x86_64 }
+          - { os: ubuntu-24.04-arm, arch: aarch64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # Alpine, so the result is one static file that runs on every distribution.
+      - name: Unit tests and build
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src -e LIBSECCOMP_LINK_TYPE=static -e LIBSECCOMP_LIB_PATH=/usr/lib \
+            -e RUSTFLAGS="-C target-feature=+crt-static" alpine:3.25 \
+            sh -c 'apk add -q cargo libseccomp-dev libseccomp-static && t=${{ matrix.arch }}-alpine-linux-musl && cargo test --release --locked --target $t && cargo build --release --locked --target $t'
+          cp target/${{ matrix.arch }}-alpine-linux-musl/release/rocker "rocker-linux-${{ matrix.arch }}"
+          ls -l rocker-linux-*
+      - name: Real apps on a real machine
+        timeout-minutes: 8
+        run: |
+          sudo systemctl stop docker.socket docker containerd
+          sudo ./tests.sh "$PWD/rocker-linux-${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "rocker-linux-${{ matrix.arch }}", path: "rocker-linux-*", if-no-files-found: error }
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - run: |
+          sha256sum rocker-linux-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --title "Rocker ${GITHUB_REF_NAME#v}" --generate-notes rocker-linux-* SHA256SUMS install.sh
+        env: { GH_TOKEN: "${{ github.token }}" }
