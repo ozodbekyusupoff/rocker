@@ -4,6 +4,11 @@ import langs from './text.mjs'
 import { scene } from './scene.mjs'
 const n = JSON.parse(readFileSync(new URL('numbers.json', import.meta.url)))
 const site = 'https://getrocker.web.app', repo = 'https://github.com/ozodbekyusupoff/rocker'
+const me = 'https://ozodbeksobirjonovich.uz', by = { '@id': `${me}/#person` }
+const ld = (t) => JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Rocker', inLanguage: ['en', 'ru', 'uz'], creator: by },
+  { '@type': 'SoftwareApplication', '@id': `${site}/#app`, name: 'Rocker', url: `${site}/`, description: t.desc, applicationCategory: 'DeveloperApplication', operatingSystem: 'Linux', softwareVersion: n.rocker, downloadUrl: `${repo}/releases/latest`, license: 'https://opensource.org/license/mit', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: by },
+  { '@type': 'Person', ...by, name: 'Ozodbek Yusupov', alternateName: ['Ozodbek Sobirjonovich', 'Ozodbek Yusupoff'], url: me }] }).replace(/</g, '\\u003c')
 const out = (p, s) => { const f = new URL('public/' + p, import.meta.url); mkdirSync(new URL('.', f), { recursive: true }); writeFileSync(f, s) }
 const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => n[k] ?? m)
 const logo = '<svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#103033"/><path d="M6 15 16 7l10 8v11H6z" fill="#e9603d"/><rect x="12" y="16" width="8" height="7" rx="1" fill="#ffc857"/></svg>'
@@ -25,6 +30,7 @@ const page = (t) => {
 <meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.desc}"><meta property="og:image" content="${site}/og.png"><meta property="og:url" content="${site}${t.path}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="preload" href="/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><script src="/theme.js"></script>
+<meta name="author" content="Ozodbek Yusupov (Ozodbek Sobirjonovich)"><link rel="author" href="${me}"><script type="application/ld+json">${ld(t)}</script>
 </head>
 <body>
 <div class="top">
@@ -42,7 +48,7 @@ const page = (t) => {
 <section style="padding-top:0"><div class="w"><h2>${t.fitH}</h2><div class="two"><div><h3>${t.yes}</h3><ul>${t.yesL.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h3>${t.no}</h3><ul>${t.noL.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div></section>
 <section class="ground" id="install"><div class="w" style="padding-top:30px"><h2>${t.insH}</h2><p class="soft">${t.insP}</p><div class="cmd"><code>curl -fsSL ${site}/install.sh | sudo sh</code><button data-ok="${t.copied}">${t.copy}</button></div><p style="margin-top:22px">${t.insNote}</p></div></section>
 </main>
-<footer><div class="w"><a href="${repo}">${t.foot[0]}</a><a href="${repo}/blob/main/LICENSE">${t.foot[1]}</a><span>${t.foot[2]}</span></div></footer>
+<footer><div class="w"><a href="${me}" rel="author">${t.by}</a><a href="${repo}">${t.foot[0]}</a><a href="${repo}/blob/main/LICENSE">${t.foot[1]}</a><span>${t.foot[2]}</span></div></footer>
 <script src="/main.js"></script>
 </body></html>
 `

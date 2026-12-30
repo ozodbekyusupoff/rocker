@@ -33,7 +33,8 @@ const en = {
   uiH: 'A panel that also goes home', uiP: 'Start it when you want to look, and it closes itself after 15 quiet minutes. This is the real panel with made-up apps. Click anything.', uiTitle: 'Rocker panel demo',
   fitH: 'Is it for you?', yes: 'A good fit', yesL: ['A small server with several apps that are rarely all busy', 'Test sites, tools for a few people, home servers', 'You want to know what runs on your machine, and why'], no: 'Take something else', noL: ['Many machines that share the load: Kubernetes', 'Building images or Compose files: Docker or Podman', 'Strangers’ code: use virtual machines. Rocker is new and nobody outside has checked its security'],
   insH: 'Install it with one line', insP: 'For Linux on x86-64 and ARM64. It needs cgroups v2, iproute2 and iptables.', copy: 'Copy', copied: 'Copied', insNote: 'Then start the first app with <code>sudo rocker run -d -p 8080:80 --sleep 10m nginx</code> and open the panel with <code>sudo rocker ui</code>.',
-  foot: ['Source on GitHub', 'MIT license', 'Not affiliated with Docker, Inc. or the Kubernetes project'],
+  by: 'Made by Ozodbek Sobirjonovich',
+foot: ['Source on GitHub', 'MIT license', 'Not affiliated with Docker, Inc. or the Kubernetes project'],
 }
 const ru = {
   lang: 'ru', path: '/ru/', title: 'Rocker: контейнеры, которые спят, пока не нужны', desc: 'Запускает образы Docker без демона. Простаивающие приложения замирают, возвращают память и просыпаются для следующего посетителя. Одна маленькая программа на Rust для Linux, с веб-панелью.',
@@ -69,7 +70,8 @@ const ru = {
   uiH: 'Панель, которая тоже уходит домой', uiP: 'Откройте её, когда хотите посмотреть, и через 15 тихих минут она закроется сама. Это настоящая панель с выдуманными приложениями. Нажимайте что угодно.', uiTitle: 'Демо панели Rocker',
   fitH: 'Подойдёт ли вам?', yes: 'Подойдёт', yesL: ['Маленький сервер, где приложения редко заняты все сразу', 'Тестовые сайты, инструменты для нескольких человек, домашний сервер', 'Вы хотите знать, что работает на вашей машине и почему'], no: 'Лучше взять другое', noL: ['Много машин делят нагрузку: Kubernetes', 'Сборка образов или файлы Compose: Docker или Podman', 'Чужой код: берите виртуальные машины. Rocker новый, его безопасность никто со стороны не проверял'],
   insH: 'Установка одной строкой', insP: 'Для Linux на x86-64 и ARM64. Нужны cgroups v2, iproute2 и iptables.', copy: 'Копировать', copied: 'Готово', insNote: 'Затем запустите первое приложение: <code>sudo rocker run -d -p 8080:80 --sleep 10m nginx</code>, и откройте панель: <code>sudo rocker ui</code>.',
-  foot: ['Исходный код на GitHub', 'Лицензия MIT', 'Не связан с Docker, Inc. и проектом Kubernetes'],
+  by: 'Сделал Ozodbek Sobirjonovich',
+foot: ['Исходный код на GitHub', 'Лицензия MIT', 'Не связан с Docker, Inc. и проектом Kubernetes'],
 }
 const uz = {
   lang: 'uz', path: '/uz/', title: 'Rocker: kerak bo‘lmaganda uxlaydigan konteynerlar', desc: 'Docker image’larini daemonsiz ishga tushiradi. Bekor turgan ilova muzlaydi, xotirasini qaytaradi va keyingi mehmon kelganda uyg‘onadi. Linux uchun Rust’da yozilgan bitta kichik dastur, veb-paneli bor.',
@@ -105,6 +107,7 @@ const uz = {
   uiH: 'Panel ham uyiga ketadi', uiP: 'Qaramoqchi bo‘lganda oching, 15 daqiqa tegilmasa o‘zi yopiladi. Bu haqiqiy panel, faqat ilovalari o‘ylab topilgan. Xohlagan joyini bosing.', uiTitle: 'Rocker panelining namunasi',
   fitH: 'Sizga to‘g‘ri keladimi?', yes: 'To‘g‘ri keladi', yesL: ['Ilovalari kamdan-kam bir vaqtda band bo‘ladigan kichik server', 'Sinov saytlari, bir necha kishilik vositalar, uy serveri', 'Mashinangizda nima va nega ishlayotganini bilmoqchisiz'], no: 'Boshqasini oling', noL: ['Yukni ko‘p mashina bo‘lishsa: Kubernetes', 'Image yig‘ish yoki Compose fayllari: Docker yoki Podman', 'Begonalarning kodi: virtual mashina oling. Rocker yangi, xavfsizligini chetdan hech kim tekshirmagan'],
   insH: 'Bitta satr bilan o‘rnating', insP: 'x86-64 va ARM64 Linux uchun. cgroups v2, iproute2 va iptables kerak.', copy: 'Nusxalash', copied: 'Olindi', insNote: 'Keyin birinchi ilovani <code>sudo rocker run -d -p 8080:80 --sleep 10m nginx</code> bilan yoqing, panelni <code>sudo rocker ui</code> bilan oching.',
-  foot: ['GitHub’dagi manba kodi', 'MIT litsenziyasi', 'Docker, Inc. va Kubernetes loyihasiga aloqasi yo‘q'],
+  by: 'Ozodbek Sobirjonovich tomonidan ishlab chiqarilgan',
+foot: ['GitHub’dagi manba kodi', 'MIT litsenziyasi', 'Docker, Inc. va Kubernetes loyihasiga aloqasi yo‘q'],
 }
 export default [en, ru, uz]

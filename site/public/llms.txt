@@ -1,0 +1,10 @@
+# Rocker
+
+> Runs Docker images on Linux without a daemon. Apps nobody uses go to sleep, give their memory back and wake for the next visitor. Has a web panel in English, Russian and Uzbek. Written in Rust, MIT license.
+
+It does not build images, read Compose files, publish UDP ports or sign in to private registries.
+
+- [Site](https://getrocker.web.app/)
+- [Source and documentation](https://github.com/ozodbekyusupoff/rocker)
+- [Measurements against Docker](https://github.com/ozodbekyusupoff/rocker/blob/main/BENCHMARK.md)
+- [Author: Ozodbek Yusupov (Ozodbek Sobirjonovich)](https://ozodbeksobirjonovich.uz)
